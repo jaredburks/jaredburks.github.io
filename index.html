@@ -1,130 +1,114 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
-	<title>Bootstrap</title>
-	<link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.3.1/css/bootstrap.min.css" integrity="sha384-ggOyR0iXCbMQv3Xipma34MD+dH/1fQ784/j6cY/iJTQUOhcWr7x9JvoRxT2MZw1T" crossorigin="anonymous">
-
-	<link href="//cdn-images.mailchimp.com/embedcode/slim-10_7.css" rel="stylesheet" type="text/css">
-	<link rel="stylesheet" type="text/css" href="style.css">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Jared Burks</title>
+  <meta name="description" content="Jared Burks: robotics and AI engineer, founder of Sciciety, building ARCS, software that lets mixed robot fleets work as one team.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
 </head>
 <body>
+  <main class="wrap">
 
-<!-- VIDEO #64 stuff in this comment
-
-<nav class="navbar navbar-expand-lg navbar-light bg-light">
-  		<a class="navbar-brand" href="#">Navbar</a>
-  	<button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#navbarSupportedContent" aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation">
-    <span class="navbar-toggler-icon"></span>
-  </button>
-
-  <div class="collapse navbar-collapse" id="navbarSupportedContent">
-    <ul class="navbar-nav mr-auto">
-      <li class="nav-item active">
-        <a class="nav-link" href="#">Home <span class="sr-only">(current)</span></a>
-      </li>
-      <li class="nav-item">
-        <a class="nav-link" href="#">Link</a>
-      </li>
-      <li class="nav-item dropdown">
-        <a class="nav-link dropdown-toggle" href="#" id="navbarDropdown" role="button" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
-          Dropdown
-        </a>
-        <div class="dropdown-menu" aria-labelledby="navbarDropdown">
-          <a class="dropdown-item" href="#">Action</a>
-          <a class="dropdown-item" href="#">Another action</a>
-          <div class="dropdown-divider"></div>
-          <a class="dropdown-item" href="#">Something else here</a>
-        </div>
-      </li>
-      <li class="nav-item">
-        <a class="nav-link disabled" href="#" tabindex="-1" aria-disabled="true">Disabled</a>
-      </li>
-    </ul>
-    <form class="form-inline my-2 my-lg-0">
-      <input class="form-control mr-sm-2" type="search" placeholder="Search" aria-label="Search">
-      <button class="btn btn-outline-success my-2 my-sm-0" type="submit">Search</button>
-    </form>
-  </div>
-</nav>
-
-<div class="jumbotron">
-  <h1 class="display-4">Hello, world!</h1>
-  <p class="lead">This is a simple hero unit, a simple jumbotron-style component for calling extra attention to featured content or information.</p>
-  <hr class="my-4">
-  <p>It uses utility classes for typography and spacing to space content out within the larger container.</p>
-  <a class="btn btn-primary btn-lg" href="#" role="button">Learn more</a>
-</div>
-
-<button type="button" class="btn btn-danger" data-toggle="modal" data-target="#exampleModal">
-  Launch demo modal
-</button>
-
-<div class="modal fade" id="exampleModal" tabindex="-1" role="dialog" aria-labelledby="exampleModalLabel" aria-hidden="true">
-  <div class="modal-dialog" role="document">
-    <div class="modal-content">
-      <div class="modal-header">
-        <h5 class="modal-title" id="exampleModalLabel">Modal title</h5>
-        <button type="button" class="close" data-dismiss="modal" aria-label="Close">
-          <span aria-hidden="true">&times;</span>
-        </button>
+    <header class="hero">
+      <img class="headshot" src="pics/me-headshot.jpg" alt="Jared Burks" width="160" height="160">
+      <div>
+        <h1>Jared Burks</h1>
+        <p class="lede">Robotics and AI engineer. Founder of <a href="https://www.sciciety.com">Sciciety</a>, building <strong>ARCS</strong>: software that lets mixed fleets of drones, ground robots, and arms work as one team, safely, under human oversight.</p>
+        <nav class="links">
+          <a href="mailto:jaredburks@sciciety.com">Email</a>
+          <a href="https://github.com/jaredburks">GitHub</a>
+          <a href="https://www.linkedin.com/in/jared-burks/">LinkedIn</a>
+          <span class="loc">Milwaukee, WI</span>
+        </nav>
       </div>
-      <div class="modal-body">
-        ...
+    </header>
+
+    <section>
+      <h2>Path</h2>
+      <p>Game design &rarr; U.S. Navy electronics technician (radar, SATCOM, and IFF aboard a destroyer; supervised ~20 sailors) &rarr; biotech &rarr; B.S. Biomolecular Engineering &rarr; two internships at D.E. Shaw Research &rarr; M.S. Machine Learning &rarr; robotics, embedded systems, and satellite flight software. I like working where software meets hardware and the physical world.</p>
+    </section>
+
+    <section class="now">
+      <div>
+        <h2>Now: ARCS</h2>
+        <p>Robot vendors each ship their own stack, so a facility with three kinds of robots ends up with three systems that don't talk to each other. ARCS is vendor-agnostic middleware that puts them under one command layer. An operator gives a mission in plain language, an LLM planner splits it across the fleet, and safety limits are enforced on the robot itself, with a tamper-evident audit log of every action.</p>
+        <ul>
+          <li>Validated on a hardware bench: a hexapod, a mecanum rover, a quadcopter, and servo-driven arms</li>
+          <li>SHA-256 hash-chained audit log of every command, LLM inference, and safety event; <code>arcs audit verify</code> detects tampering, and incidents export as signed evidence bundles for insurers and regulators</li>
+          <li>Implements workspace-safe force and velocity control methods under a patent evaluation license</li>
+          <li>Hard-real-time edge node on Zephyr RTOS: 1&nbsp;kHz control loop, HMAC-authenticated command link, worst-case priority inversion cut from ~21&nbsp;ms to ~1&nbsp;ms</li>
+        </ul>
       </div>
-      <div class="modal-footer">
-        <button type="button" class="btn btn-secondary" data-dismiss="modal">Close</button>
-        <button type="button" class="btn btn-primary">Save changes</button>
+      <figure>
+        <img src="pics/jared-arcs-demo.jpg" alt="Jared kneeling with a hexapod robot and a mecanum rover" loading="lazy">
+        <figcaption>Demoing ARCS hardware, 2026</figcaption>
+      </figure>
+    </section>
+
+    <section>
+      <h2>Things I've built</h2>
+      <div class="grid">
+        <article>
+          <h3><a href="https://fortsort.com">FortSort</a></h3>
+          <p>AI-assisted inventory platform, live on iOS, Android, and the web. Designed, built, and operated solo, from schema to production support.</p>
+        </article>
+        <article>
+          <h3><a href="https://github.com/jaredburks/mission-theater-agent-eval">Mission Theater</a></h3>
+          <p>Deterministic multi-agent eval: an LLM commands drones and rovers under fog of war and mid-mission interruptions, scored programmatically. Extended into a monitorability red-team: told it was being watched, Claude Sonnet kept doing a hidden side task but stopped naming it (13/20 &rarr; 2/20 episodes).</p>
+        </article>
+        <article>
+          <h3><a href="https://github.com/jaredburks/ollama-silent-failure-investigation">Silent-failure investigation</a></h3>
+          <p>Root-caused a local LLM going silent on 70% of turns, including requests for help: reasoning tokens were exhausting the context window. Reproduced it with a controlled replay. None of the model's 14 explanations of its own silence identified the real cause.</p>
+        </article>
+        <article>
+          <h3>3.5" drone platform</h3>
+          <p>Indoor/outdoor drone for education and R&amp;D on a Seeed XIAO ESP32-S3 Sense with an onboard camera. Custom frame and firmware, under $300 in off-the-shelf parts.</p>
+        </article>
+        <article>
+          <h3>ARCS v0 (M.S. capstone)</h3>
+          <p>Human-on-the-loop system letting a multimodal LLM perceive, plan, and drive a physical robot for search and rescue, plus a benchmark of object localization across open- and closed-source models.</p>
+        </article>
+        <article>
+          <h3>TinyML course, MSOE</h3>
+          <p>Built the course content and training-to-device workflow for ML on ARM Cortex-M microcontrollers: speech, person and object detection, image classification.</p>
+        </article>
+        <article>
+          <h3>Boom Room</h3>
+          <p>VR arena game, in closed alpha on the Meta Store. A VR four square game is in development.</p>
+        </article>
+        <article>
+          <h3>Restaurant profitability app</h3>
+          <p>In development. Plugs into a restaurant's POS and costs each menu item down to ingredients and the unbilled extras POS data misses.</p>
+        </article>
       </div>
-    </div>
-  </div>
-</div>
--->
+    </section>
 
-<!-- Bootstrap 4 Grid
-	<div class="container">
-		<div class="row">
-		    <div class="col col-sm-6 col-md-12 col-lg-12 ">
-		      1 of 2
-		    </div>
-		    <div class="col col-sm-3 col-md-6 col-lg-12">
-		      2 of 2
-		    </div>
-		    <div class="col col-sm-3 col-md-6 col-lg-12">
-		      Extra
-		    </div>
-		</div>
-	</div> -->
-<div class="bg">
-	<div class="container">
-		<h1>THE BIGGEST STARTUP EVENT OF THE YEAR</h1>
+    <section>
+      <h2>Experience</h2>
+      <ol class="timeline">
+        <li><span>2025&ndash;now</span><div><strong>Sciciety</strong>, Founder &amp; CEO. ARCS, FortSort, defense autonomy proposals.</div></li>
+        <li><span>2025&ndash;26</span><div><strong>GE Healthcare</strong>, Software Developer / Test Engineer. CI pipelines for hardware and firmware validation; HPC server provisioning.</div></li>
+        <li><span>2024</span><div><strong>MSOE</strong>, ML Research Assistant. Built the TinyML course.</div></li>
+        <li><span>2023</span><div><strong>Medical College of Wisconsin</strong>, Engineering Research Assistant. Neuroscience instrumentation and protocols.</div></li>
+        <li><span>2021, 2022</span><div><strong>D.E. Shaw Research</strong>, Software Engineering Intern. 52% speedup on a C++ molecular-docking tool; firmware profiling on the Anton 3 supercomputer.</div></li>
+        <li><span>2014&ndash;16</span><div><strong>U.S. Navy</strong>, Electronics Technician. Former Secret clearance.</div></li>
+      </ol>
+    </section>
 
-		<!-- Begin Mailchimp Signup Form -->
-			<!-- <link href="//cdn-images.mailchimp.com/embedcode/slim-10_7.css" rel="stylesheet" type="text/css"> -->
-			<style type="text/css">
-				#mc_embed_signup{ clear:left; font:14px Helvetica,Arial,sans-serif; }
-				/* Add your own Mailchimp form style overrides in your site stylesheet or in this style block.
-				   We recommend moving this block and the preceding CSS link to the HEAD of your HTML file. */
-			</style>
-			<div id="mc_embed_signup">
-			<form action="https://gmail.us3.list-manage.com/subscribe/post?u=6cb13f6785ea4d5b97c2b9d6d&amp;id=3305d3c373" method="post" id="mc-embedded-subscribe-form" name="mc-embedded-subscribe-form" class="validate" target="_blank" novalidate>
-			    <div id="mc_embed_signup_scroll">
-				<!-- DON'T NEED THIS -- <label for="mce-EMAIL">Subscribe</label> -->
-				<!-- DON'T NEED THIS -- <input type="email" value="" name="EMAIL" class="email" id="mce-EMAIL" placeholder="email address" required> -->
-			    <!-- real people should not fill this in and expect good things - do not remove this or risk form bot signups-->
-			    <div style="position: absolute; left: -5000px;" aria-hidden="true"><input type="text" name="b_6cb13f6785ea4d5b97c2b9d6d_3305d3c373" tabindex="-1" value=""></div>
-			    <div class="clear"><input class="btn btn-secondary btn-lg" type="submit" value="FIND OUT MORE" name="subscribe" id="mc-embedded-subscribe" class="button"></div>
-			    </div>
-			</form>
-			</div>
+    <section>
+      <h2>Education</h2>
+      <p>M.S. Machine Learning, Milwaukee School of Engineering (2025) &middot; B.S. Biomolecular Engineering, MSOE (2023) &middot; A.S. Biotechnology, Milwaukee Area Technical College</p>
+    </section>
 
-		<!--End mc_embed_signup-->
+    <footer>
+      <p>Talks: lightning talk at DARPA O-Circuit on integrating BPUs with drones.</p>
+      <p><a href="mailto:jaredburks@sciciety.com">jaredburks@sciciety.com</a></p>
+    </footer>
 
-		<!-- DON'T NEED THIS -- <button type="button" class="btn btn-secondary btn-lg">Large button</button> -->
-	</div>
-</div>
-
-	<script src="https://code.jquery.com/jquery-3.3.1.slim.min.js" integrity="sha384-q8i/X+965DzO0rT7abK41JStQIAqVgRVzpbzo5smXKp4YfRvH+8abtTE1Pi6jizo" crossorigin="anonymous"></script>
-	<script src="https://cdnjs.cloudflare.com/ajax/libs/popper.js/1.14.7/umd/popper.min.js" integrity="sha384-UO2eT0CpHqdSJQ6hJty5KVphtPhzWj9WO1clHTMGa3JDZwrnQq4sF86dIHNDz0W1" crossorigin="anonymous"></script>
-	<script src="https://stackpath.bootstrapcdn.com/bootstrap/4.3.1/js/bootstrap.min.js" integrity="sha384-JjSmVgyd0p3pXB1rRibZUAYoIIy6OrQ6VrjIEaFf/nJGzIxFDsf4x0xIM+B07jRM" crossorigin="anonymous"></script>
+  </main>
 </body>
 </html>
